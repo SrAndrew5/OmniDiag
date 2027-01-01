@@ -7,8 +7,15 @@ Verifica el flujo completo de activar_needle_sweep():
 - Aborto si el cuadro no devuelve codificación
 - Flujo de rollback verificado ante fallo de verificación
 """
+import os
+import sys
 import unittest
 from unittest.mock import MagicMock
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from obd.audi_a6_actions import AudiA6Actions
 
 

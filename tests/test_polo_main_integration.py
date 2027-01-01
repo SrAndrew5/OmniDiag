@@ -10,6 +10,10 @@ import os
 import unittest
 import time
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 # Forzar codificación UTF-8 para consola Windows
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -174,12 +178,13 @@ class TestPoloMainIntegration(unittest.TestCase):
         # 1. Modo VW Polo 9N3 K-Line
         self.win.combo_modo.setCurrentIndex(5)
         tabs = self.win.tabs_mantenimiento
-        self.assertEqual(tabs.count(), 10)
+        self.assertEqual(tabs.count(), 11)
 
-        # Solo visibles: 1 (SRI), 5 (Purga ABS), 7 (G85 Dirección)
+        # Solo visibles: 1 (SRI), 5 (Purga ABS), 7 (G85 Dirección), 10 (Test Universal Batería/Alternador)
         self.assertTrue(tabs.isTabVisible(1), "Tab 1 SRI debe ser visible en Polo")
         self.assertTrue(tabs.isTabVisible(5), "Tab 5 Purga ABS debe ser visible en Polo")
         self.assertTrue(tabs.isTabVisible(7), "Tab 7 G85 debe ser visible en Polo")
+        self.assertTrue(tabs.isTabVisible(10), "Tab 10 Batería/Alternador debe ser visible en Polo")
 
         # Ocultos en Polo (No aplican físicamente)
         self.assertFalse(tabs.isTabVisible(0), "Tab 0 EPB debe estar oculto en Polo")
@@ -192,15 +197,16 @@ class TestPoloMainIntegration(unittest.TestCase):
 
         self.assertIn("VW Polo 9N3", self.win.lbl_maint_titulo.text())
 
-        # 2. Modo Audi A6 C6 (Restauración completa de los 10 wizards)
+        # 2. Modo Audi A6 C6 (Restauración completa de los 11 wizards)
         self.win.combo_modo.setCurrentIndex(4)
-        for i in range(10):
+        for i in range(11):
             self.assertTrue(tabs.isTabVisible(i), f"Tab {i} debe estar visible en Audi A6")
         self.assertIn("Wizards de Mantenimiento y Servicio (1 Clic)", self.win.lbl_maint_titulo.text())
 
-        # 3. Modo Opel Corsa D (Solo SRI visible)
+        # 3. Modo Opel Corsa D (Solo SRI y Test Universal Batería/Alternador visibles)
         self.win.combo_modo.setCurrentIndex(6)
         self.assertTrue(tabs.isTabVisible(1), "Tab 1 SRI debe ser visible en Opel Corsa")
+        self.assertTrue(tabs.isTabVisible(10), "Tab 10 Batería/Alternador debe ser visible en Opel Corsa")
         self.assertFalse(tabs.isTabVisible(0), "Tab 0 EPB debe estar oculto en Opel Corsa")
         self.assertFalse(tabs.isTabVisible(2), "Tab 2 DPF debe estar oculto en Opel Corsa")
         self.assertFalse(tabs.isTabVisible(6), "Tab 6 Caja ATF debe estar oculto en Opel Corsa")

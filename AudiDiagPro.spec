@@ -4,7 +4,7 @@
 a = Analysis(
     ['audi_diag_pro.py'],
     pathex=[],
-    binaries=[('libusb-1.0.dll', '.')],
+    binaries=[],  # libusb-1.0 is provided dynamically via libusb-package
     datas=[
         ('datos/dtc_catalog.json', 'datos'),
         ('datos/audidiag.db', 'datos'),

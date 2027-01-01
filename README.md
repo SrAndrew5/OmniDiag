@@ -39,7 +39,7 @@ Built with **Python** and **PyQt6**, OmniDiag implements native low-level commun
 * **Smart DTC Guider & Guided Inspection Sheets (`DialogoFichaDTC`):**
   * Double-click any fault code to open an interactive technical datasheet.
   * Displays physical component location, DIN electrical wiring prefixes (e.g., `N` for solenoid valves, `G` for sensors, `J` for relays/ECUs, `Q` for glow plugs), fuse box locations, and step-by-step multimeter testing procedures.
-* **10 Specialized Service & Maintenance Wizards:**
+* **11 Specialized Service & Maintenance Wizards:**
   * One-click procedures for electronic parking brake service, oil and LongLife inspection reset, DPF emergency regeneration, common rail injector calibration, BEM battery coding, ABS hydraulic bleeding, ZF gearbox adaptation reset, G85 steering angle calibration, intake manifold flap adaptation, and MMI green menu activation.
 * **Volkswagen PQ24 (K-Line Pin 7) Dedicated Engine:**
   * Pure native implementation of **KWP1281** with 5-baud hardware initialization (`0x00` address, 7-O-1 byte reflection handshake).
@@ -124,7 +124,7 @@ Built with **Python** and **PyQt6**, OmniDiag implements native low-level commun
 flowchart TD
     subgraph UI ["User Interface (PyQt6)"]
         MW["MainWindow (audi_diag_pro.py)"]
-        WIZ["10 Service Wizards"]
+        WIZ["11 Service Wizards"]
         OSC["Vector Oscilloscope"]
         CONF["Comfort & Long Coding"]
         DTC["Smart DTC Guider"]
@@ -170,7 +170,7 @@ flowchart TD
 
 ## 🔧 Service Wizards & Maintenance
 
-The **Maintenance & Wizards** tab provides 10 pre-engineered service routines:
+The **Maintenance & Wizards** tab provides 11 pre-engineered service routines:
 
 | Wizard | Target ECU | Protocol | Description |
 | :--- | :--- | :--- | :--- |
@@ -277,7 +277,7 @@ OmniDiag/
 │   ├── vw_tp20.py               # VW Transport Protocol 2.0 (TP2.0) implementation
 │   ├── tp20_can.py              # TP2.0 channel multiplexer and socket driver
 │   ├── vag_protocol.py          # High-level VAG diagnostic services
-│   ├── vag_service_wizards.py   # 10 automated maintenance service routines
+│   ├── vag_service_wizards.py   # 11 automated maintenance service routines
 │   ├── vag_dtc_smart_guide.py   # Guided DTC inspection sheets & DIN heuristics
 │   ├── audi_database.py         # CAN identifiers, address maps, and ECU catalog
 │   ├── obd_manager.py           # Serial and CAN port discovery and setup
@@ -309,7 +309,7 @@ OmniDiag/
 ## 🗺 Roadmap
 
 ### ✅ Completed & Active Support
-- [x] **Audi A6 C6 (2004–2011)**: Full CAN Bus support (TP 2.0 / KWP2000 / UDS) across all ECUs, 10 service wizards, smart DTC sheets, and forensic mileage auditing.
+- [x] **Audi A6 C6 (2004–2011)**: Full CAN Bus support (TP 2.0 / KWP2000 / UDS) across all ECUs, 11 service wizards, smart DTC sheets, and forensic mileage auditing.
 - [x] **Opel Corsa D 2007 (Bus)**: Full CAN Bus support (High-Speed CAN & Low-Speed Single-Wire GMLAN) for engine, BCM, IPC, and EPS.
 - [x] **Volkswagen Polo 9N3 2007 (K-Line)**: Full K-Line support (Native KWP1281 / Pin 7 @ 10,400 baud) across all 8 modules, real adaptation channels, live actuator tests, and TDI telemetry.
 - [x] **Core Diagnostics Engine**: Vector telemetry oscilloscope, CAN dyno chronometer, differential backup manager with rollback, and automated HTML reporting.

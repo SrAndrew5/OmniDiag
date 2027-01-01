@@ -10,6 +10,7 @@ env/
 build/
 dist/
 *.spec.bak
+*.dll
 
 # Base de datos SQLite local con registros y lecturas personales
 datos/*.db

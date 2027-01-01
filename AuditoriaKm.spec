@@ -3,7 +3,7 @@
 a = Analysis(
     ['auditoria_kilometraje.py'],
     pathex=[],
-    binaries=[('libusb-1.0.dll', '.')],
+    binaries=[],  # libusb-1.0 is provided dynamically via libusb-package
     datas=[],
     hiddenimports=[
         'can.interfaces.gs_usb',

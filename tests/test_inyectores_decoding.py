@@ -1,5 +1,12 @@
+import os
+import sys
 import unittest
 from unittest.mock import MagicMock
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from obd.vag_service_wizards import VAGServiceWizards
 
 class TestInyectoresDecoding(unittest.TestCase):

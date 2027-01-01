@@ -40,7 +40,7 @@ Desarrollada en **Python** y **PyQt6**, OmniDiag implementa directamente los pro
   * Doble clic en cualquier avería para abrir un informe técnico interactivo con ubicación física del componente en el vano motor o habitáculo.
   * Identificación de prefijos eléctricos oficiales según normativa DIN (ej. `N` para electroválvulas, `G` para sensores, `J` para relés/centralitas, `Q` para bujías de precalentamiento).
   * Pasos guiados de comprobación con polímetro y ubicación de fusibles.
-* **10 Asistentes de Mantenimiento y Servicio Especializados:**
+* **11 Asistentes de Mantenimiento y Servicio Especializados:**
   * Procedimientos de 1 solo clic para cambio de pastillas traseras EPB, reseteo de intervalos de servicio LongLife, regeneración forzada de DPF, calibración de inyectores Common Rail, codificación de batería nueva BEM, purga hidráulica de frenos ABS, reseteo de caja ZF 6HP, calibración de sensor de giro de volante G85, adaptación de chapaletas de admisión V157 y activación del menú verde de ingeniería en MMI.
 * **Motor Nativo Volkswagen PQ24 (Línea K / Pin 7):**
   * Implementación pura y desde cero del protocolo **KWP1281** con inicialización rápida a 5 baudios (`0x00`, handshake de paridad 7-O-1 con byte invertido).
@@ -125,7 +125,7 @@ Desarrollada en **Python** y **PyQt6**, OmniDiag implementa directamente los pro
 flowchart TD
     subgraph UI ["Capa de Interfaz de Usuario (PyQt6)"]
         MW["MainWindow (audi_diag_pro.py)"]
-        WIZ["10 Asistentes de Mantenimiento"]
+        WIZ["11 Asistentes de Mantenimiento"]
         OSC["Osciloscopio Vectorial"]
         CONF["Confort y Codificación Larga"]
         DTC["Ficha Técnica DTC Inteligente"]
@@ -278,7 +278,7 @@ OmniDiag/
 │   ├── vw_tp20.py               # Capa de transporte VW Transport Protocol 2.0 (TP2.0)
 │   ├── tp20_can.py              # Multiplexor de canales TP2.0 y sockets CAN
 │   ├── vag_protocol.py          # Servicios de diagnosis VAG de alto nivel
-│   ├── vag_service_wizards.py   # 10 rutinas de mantenimiento y asistentes guiados
+│   ├── vag_service_wizards.py   # 11 rutinas de mantenimiento y asistentes guiados
 │   ├── vag_dtc_smart_guide.py   # Base inteligente de componentes y heurística DIN
 │   ├── audi_database.py         # Mapa de IDs CAN, direcciones y catálogo de ECUs
 │   ├── obd_manager.py           # Detección y gestión de puertos serie y CAN
@@ -310,7 +310,7 @@ OmniDiag/
 ## 🗺 Hoja de Ruta (Roadmap)
 
 ### ✅ Soporte Completo Actual
-- [x] **Audi A6 C6 (2004–2011)**: Soporte completo por Bus CAN (TP 2.0 / KWP2000 / UDS) en todas las centralitas, 10 asistentes de mantenimiento, fichas técnicas DTC y auditoría de kilometraje real.
+- [x] **Audi A6 C6 (2004–2011)**: Soporte completo por Bus CAN (TP 2.0 / KWP2000 / UDS) en todas las centralitas, 11 asistentes de mantenimiento, fichas técnicas DTC y auditoría de kilometraje real.
 - [x] **Opel Corsa D 2007 (Bus)**: Soporte completo por Bus CAN (High-Speed CAN y GMLAN de baja velocidad) para Motor, BCM, Cuadro (IPC) y Dirección (EPS).
 - [x] **Volkswagen Polo 9N3 2007 (K-Line)**: Soporte completo por Línea K (KWP1281 nativo / Pin 7 a 10.400 baudios) en sus 8 módulos, canales reales de adaptación, test de actuadores y telemetría TDI.
 - [x] **Núcleo de Diagnosis Avanzado**: Osciloscopio vectorial de telemetría, cronómetro de aceleración CAN, gestor diferencial de copias de seguridad con rollback e informes en HTML.

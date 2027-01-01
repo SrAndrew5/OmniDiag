@@ -53,10 +53,10 @@ def test_1_service_wizards_v12():
     assert ok
     print(f"  [OK] Chapaletas V157: {msg[:60]}...")
 
-    # 5. MMI Green Menu
+    # 5. MMI Green Menu (en MMI 3G sobre A6 C6 el OBD devuelve NRC 0x31 y redirige al asistente SD FAT32)
     ok, msg = wizards.mmi_activar_green_menu(simulado=True)
-    assert ok
-    print(f"  [OK] MMI Menú Verde: {msg[:60]}...")
+    assert (not ok) and ("NRC 0x31" in msg or "SD" in msg), f"Respuesta inesperada MMI Menú Verde: ok={ok}, msg={msg}"
+    print(f"  [OK] MMI Menú Verde (bloqueo NRC 0x31 + redirección SD): {msg[:60]}...")
 
     # 6. Gateway List
     gw_datos = wizards.gateway_leer_lista_instalacion(simulado=True)
@@ -152,7 +152,7 @@ def test_4_gui_complete_v12():
     assert hasattr(ventana, "cronometro")
     assert ventana.cronometro is not None
 
-    # Verificar las 10 pestañas en mantenimiento
+    # Verificar las 11 pestañas en mantenimiento
     page_maint = ventana.stack.widget(3)
     tabs = page_maint.findChildren(type(ventana.cronometro.parent()))
     assert hasattr(ventana, "lbl_abs_status")
@@ -160,8 +160,8 @@ def test_4_gui_complete_v12():
     assert hasattr(ventana, "lbl_g85_status")
     assert hasattr(ventana, "lbl_swirl_status")
     assert hasattr(ventana, "lbl_mmi_status")
-    print("  [OK] Todas las 10 pestañas de Mantenimiento inicializadas correctamente:")
-    print("       EPB, SRI, DPF, Inyectores, Batería BEM, Purga ABS, ATF Caja ZF, G85, Chapaletas, Menú Verde.")
+    print("  [OK] Todas las 11 pestañas de Mantenimiento inicializadas correctamente:")
+    print("       EPB, SRI, DPF, Inyectores, Batería BEM, Purga ABS, ATF Caja ZF, G85, Chapaletas, Menú Verde, Test Batería/Alternador.")
 
     # Verificar diálogo Diff
     dlg_diff = DialogoDiffBackups(ventana, modulo_filtro="Motor (01)", coding_actual="0A 00 FF 13 44 10 00 A2")

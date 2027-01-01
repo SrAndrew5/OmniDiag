@@ -433,7 +433,7 @@ class MotorDiagnostico(QThread):
                 self._log("\n[SIMULACIÓN] Iniciando banco de pruebas Opel Corsa / Universal OBD-II...")
                 self.can_mgr.conectar(interface_preference="virtual")
                 self.hardware_tipo = "SIMULADO"
-                self.vin = "W0L0SDL0874012345"
+                self.vin = "W0L0SDL0000000000"
                 self._log(f"[✓ OK] Conectado a bus virtual CAN. Vehículo: Opel Corsa D — {self.vin}")
                 self.status_signal.emit(f"Simulación — Corsa ({self.vin})", "green")
                 self.vin_signal.emit(self.vin)
@@ -497,7 +497,7 @@ class MotorDiagnostico(QThread):
                 self._log(f"[✓ ÉXITO] Enlace Confort MSCAN establecido vía {interfaz} a 95 kbps.")
                 self._log("  ▸ Pines OBD-II activos: Pin 3 (CAN-H Rojo) y Pin 11 (CAN-L Rosa).")
                 self._log("  ▸ Centralitas accesibles: BCM (Carrocería 0x7EC) e IPC (Cuadro Instrumentos 0x7ED).")
-                self.vin = "W0L0SDL6874086807"
+                self.vin = "W0L0SDL0000000000"
                 self.status_signal.emit(f"Opel Confort (95k) — {self.vin}", "green")
                 self.vin_signal.emit(self.vin)
                 self.sesion_id = self.db.nueva_sesion(self.vin)

@@ -94,13 +94,22 @@ class ThreadPrepararSD(QThread):
 
     def run(self):
         try:
-            # 1. Seguridad extrema: Comprobar que no es C:
+            # 1. Seguridad extrema: validar formato de letra [A-Z], impedir unidad del sistema y confirmar tipo válido
+            if len(self.letra) != 1 or not self.letra.isascii() or not self.letra.isalpha():
+                self.completado.emit(False, f"ACCESO DENEGADO: Letra de unidad inválida ('{self.letra}').")
+                return
+
             system_drive = os.environ.get("SystemDrive", "C:")[0].upper()
             if self.letra == system_drive:
                 self.completado.emit(False, "ACCESO DENEGADO: ¡Intento de formatear la unidad del sistema de Windows abortado por seguridad!")
                 return
 
             drive_root = f"{self.letra}:\\"
+            dtype = ctypes.windll.kernel32.GetDriveTypeW(drive_root)
+            if dtype not in (2, 3):
+                self.completado.emit(False, f"ACCESO DENEGADO: La unidad {self.letra}: no es un dispositivo de almacenamiento local/extraíble válido.")
+                return
+
             self.progreso.emit(10, f"Iniciando preparación en unidad [{self.letra}:]...")
 
             # 2. Formateo a FAT32
@@ -114,9 +123,9 @@ class ThreadPrepararSD(QThread):
             res_ps = subprocess.run(cmd_ps, capture_output=True, text=True)
 
             if res_ps.returncode != 0:
-                # Fallback a cmd format /Q /Y
+                # Fallback directo a format.com sin invocar cmd.exe /c
                 self.progreso.emit(35, "Probando método secundario de formateo (format.com)...")
-                cmd_cmd = ["cmd.exe", "/c", f"format {self.letra}: /FS:FAT32 /V:MMI_GEM /Q /Y"]
+                cmd_cmd = ["format.com", f"{self.letra}:", "/FS:FAT32", "/V:MMI_GEM", "/Q", "/Y"]
                 res_cmd = subprocess.run(cmd_cmd, capture_output=True, text=True)
                 if res_cmd.returncode != 0:
                     # Si falla por tamaño > 32GB, limpiamos los archivos de la raíz
@@ -136,13 +145,8 @@ class ThreadPrepararSD(QThread):
             # 3. Localizar los archivos de activación
             origen = self.ruta_recursos
             if not os.path.exists(origen):
-                # Fallback a directorio alternativo si existe en el sistema
-                alt_origen = r"C:\Users\Iulica\Desktop\Activar_Menu_Verde_SD"
-                if os.path.exists(alt_origen):
-                    origen = alt_origen
-                else:
-                    self.completado.emit(False, f"Error: No se encontró la carpeta con los archivos de activación en: {origen}")
-                    return
+                self.completado.emit(False, f"Error: No se encontró la carpeta con los archivos de activación en: {origen}")
+                return
 
             archivos_requeridos = [
                 "run.sh", "copie_scr.sh",

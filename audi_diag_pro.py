@@ -3278,7 +3278,7 @@ class MainWindow(QMainWindow):
             if hasattr(self, "lbl_coding_nuevo_t"):
                 self.lbl_coding_nuevo_t.setText("Nueva Codificación:")
             if hasattr(self, "lbl_vin"):
-                self.lbl_vin.setText("W0L0SDL6874086807")
+                self.lbl_vin.setText("W0L0SDL0000000000")
             if hasattr(self, "lbl_vehiculo_desc"):
                 self.lbl_vehiculo_desc.setText("Opel Corsa D 1.3 CDTI (90 CV Z13DTH) · Confort & Motor")
             if hasattr(self, "lbl_protocolo_sub"):

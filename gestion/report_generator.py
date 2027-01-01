@@ -1,8 +1,14 @@
 import os
-
+import re
+from html import escape as _esc
 import sqlite3
 import config
 from datetime import datetime
+
+
+def _sanitize_filename_token(value: str, fallback: str = "DESCONOCIDO") -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_-]", "_", str(value or "").strip())
+    return cleaned or fallback
 
 
 class ReportGenerator:
@@ -71,7 +77,7 @@ class ReportGenerator:
 
         # Generar fichero
         timestamp     = datetime.now().strftime("%Y%m%d_%H%M%S")
-        vin_safe      = vin.replace(" ", "_") if vin else "DESCONOCIDO"
+        vin_safe      = _sanitize_filename_token(vin)
         nombre_fichero = os.path.join(
             self.reports_folder, f"Reporte_{vin_safe}_{timestamp}.txt"
         )
@@ -156,7 +162,9 @@ class ReportGenerator:
             ff_por_codigo.setdefault(cod, []).append((param, val, uni))
 
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        vin_safe = vin.replace(" ", "_") if vin else "DESCONOCIDO"
+        vin_safe = _sanitize_filename_token(vin)
+        vin_html = _esc(str(vin or "DESCONOCIDO"))
+        fecha_html = _esc(str(fecha or ""))
         fichero_html = os.path.join(self.reports_folder, f"Reporte_{vin_safe}_{timestamp}.html")
 
         # Contadores
@@ -182,25 +190,25 @@ class ReportGenerator:
                 ff_html = ""
                 if codigo in ff_por_codigo:
                     ff_items = "".join(
-                        f"<span style='display:inline-block; margin-right:12px; font-size:11px; color:#475569;'><b>{p}:</b> {v} {u}</span>"
+                        f"<span style='display:inline-block; margin-right:12px; font-size:11px; color:#475569;'><b>{_esc(str(p))}:</b> {_esc(str(v))} {_esc(str(u))}</span>"
                         for p, v, u in ff_por_codigo[codigo]
                     )
                     ff_html = f"<div style='margin-top:6px; padding:6px; background:#F8FAFC; border-radius:4px;'>{ff_items}</div>"
 
                 filas_dtc_html += f"""
                 <tr>
-                    <td style="font-weight:600; color:#1E293B;">{modulo or '—'}</td>
-                    <td style="font-family:monospace; font-weight:bold; color:#0F172A; font-size:14px;">{codigo}</td>
+                    <td style="font-weight:600; color:#1E293B;">{_esc(str(modulo or '—'))}</td>
+                    <td style="font-family:monospace; font-weight:bold; color:#0F172A; font-size:14px;">{_esc(str(codigo))}</td>
                     <td>
-                        <div style="font-weight:500; color:#334155;">{desc}</div>
+                        <div style="font-weight:500; color:#334155;">{_esc(str(desc))}</div>
                         {ff_html}
                     </td>
                     <td>
                         <span style="background:{badge_bg}; color:{badge_color}; padding:4px 8px; border-radius:4px; font-weight:700; font-size:11px;">
-                            {estado}
+                            {_esc(str(estado))}
                         </span>
                     </td>
-                    <td style="color:#64748B; font-size:11px;">{ts}</td>
+                    <td style="color:#64748B; font-size:11px;">{_esc(str(ts))}</td>
                 </tr>
                 """
 
@@ -211,10 +219,10 @@ class ReportGenerator:
             for s, v, u, ts in lecturas[:40]:  # Limitar a las primeras 40 lecturas para formato limpio
                 filas_sensores_html += f"""
                 <tr>
-                    <td style="font-weight:600; color:#1E293B;">{s}</td>
-                    <td style="font-family:monospace; font-weight:bold; color:#0284C7;">{v}</td>
-                    <td style="color:#64748B;">{u}</td>
-                    <td style="color:#94A3B8; font-size:11px;">{ts}</td>
+                    <td style="font-weight:600; color:#1E293B;">{_esc(str(s))}</td>
+                    <td style="font-family:monospace; font-weight:bold; color:#0284C7;">{_esc(str(v))}</td>
+                    <td style="color:#64748B;">{_esc(str(u))}</td>
+                    <td style="color:#94A3B8; font-size:11px;">{_esc(str(ts))}</td>
                 </tr>
                 """
 
@@ -222,7 +230,7 @@ class ReportGenerator:
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>AudiDiag Pro — Informe Diagnóstico Oficial ({vin})</title>
+<title>AudiDiag Pro — Informe Diagnóstico Oficial ({vin_html})</title>
 <style>
     body {{
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -349,13 +357,13 @@ class ReportGenerator:
     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:18px; margin-bottom:25px; display:flex; justify-content:space-between;">
         <div>
             <div style="font-size:11px; font-weight:700; color:#64748B;">NÚMERO DE BASTIDOR (VIN)</div>
-            <div style="font-family:monospace; font-size:18px; font-weight:900; color:#0F172A; letter-spacing:1px;">{vin}</div>
+            <div style="font-family:monospace; font-size:18px; font-weight:900; color:#0F172A; letter-spacing:1px;">{vin_html}</div>
             <div style="font-size:12px; color:#475569; margin-top:2px;">Audi A6 C6 (4F) 2.7 TDI V6 · Motor Common Rail Bosch EDC17</div>
         </div>
         <div style="text-align:right;">
             <div style="font-size:11px; font-weight:700; color:#64748B;">SESIÓN DIAGNÓSTICA</div>
             <div style="font-size:18px; font-weight:900; color:#0F172A;">#{sesion_id}</div>
-            <div style="font-size:12px; color:#475569; margin-top:2px;">Inicio: {fecha}</div>
+            <div style="font-size:12px; color:#475569; margin-top:2px;">Inicio: {fecha_html}</div>
         </div>
     </div>
 
